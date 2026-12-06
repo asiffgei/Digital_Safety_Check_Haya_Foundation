@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Digital Safety Check: an advanced 10-question cyber-safety quiz by Haya Foundation's IT Innovation Wing.">
+  <meta name="theme-color" content="#0b2f55">
+  <title>Digital Safety Check | Haya Foundation</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <img class="logo" src="assets/logo.png" alt="Haya Foundation logo" width="64" height="64">
+      <div>
+        <p class="brand">🛡️ Digital Safety Check</p>
+        <p class="org">Haya Foundation &middot; IT Innovation Wing</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <noscript><p class="notice">This quiz needs JavaScript to run. Please enable JavaScript in your browser.</p></noscript>
+
+    <!-- 1. START: name first -->
+    <section id="screen-start" class="card" aria-labelledby="start-title">
+      <p class="hero-emoji" aria-hidden="true">🔐📱🌐🤖</p>
+      <h1 id="start-title" class="rainbow-text" tabindex="-1">Test your digital safety skills!</h1>
+      <p class="lead">Ten quick cybersecurity questions. Answer them all and receive your personal <strong>certificate</strong> as an image. 🏅</p>
+
+      <ul class="info-list">
+        <li><span aria-hidden="true">🧩</span> <span><strong>10 questions</strong>, one per screen</span></li>
+        <li><span aria-hidden="true">✅</span> <span><strong>1 point</strong> for each correct answer (maximum 10)</span></li>
+        <li><span aria-hidden="true">⚡</span> <span>Tap an answer and it moves on automatically. Quick and easy!</span></li>
+        <li><span aria-hidden="true">🎓</span> <span>Your result is delivered as a <strong>certificate image (PNG)</strong></span></li>
+      </ul>
+
+      <form id="start-form" class="name-form" novalidate>
+        <label for="name-input">✍️ First, what is your name?</label>
+        <input id="name-input" name="name" type="text" maxlength="40" autocomplete="name"
+               placeholder="Type your full name" required aria-describedby="name-hint name-error">
+        <p id="name-hint" class="hint">It will be printed on your certificate. It stays on your device.</p>
+        <p id="name-error" class="error" role="alert" hidden></p>
+        <button id="btn-start" class="btn btn-primary btn-big" type="submit">🚀 Start the Quiz</button>
+      </form>
+
+      <div class="roles">
+        <h2>🎖️ Roles you can earn</h2>
+        <ul>
+          <li><span>🏆 Cyber Guardian</span><b>90 – 100%</b></li>
+          <li><span>🥇 Security Defender</span><b>70 – 89%</b></li>
+          <li><span>🥈 Safety Explorer</span><b>50 – 69%</b></li>
+          <li><span>🌱 Safety Starter</span><b>Below 50%</b></li>
+        </ul>
+      </div>
+
+      <div class="privacy-box">
+        <strong>🔒 Your privacy:</strong> This quiz never asks for passwords, verification codes or account details.
+        Everything runs in your browser and nothing is sent to any server.
+      </div>
+    </section>
+
+    <!-- 2. QUIZ -->
+    <section id="screen-quiz" class="card" aria-labelledby="question-legend" hidden>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="hello" class="hello"></span>
+          <span id="cheer" class="cheer"></span>
+        </div>
+        <div class="progress-meta">
+          <span id="question-counter" aria-live="polite">Question 1 of 10</span>
+          <span id="topic-chip" class="chip">Topic</span>
+        </div>
+        <div class="progress" id="progress" role="progressbar" aria-label="Quiz progress"
+             aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+      </div>
+
+      <fieldset class="question-box">
+        <legend id="question-legend" tabindex="-1"></legend>
+        <div id="options" class="options"></div>
+      </fieldset>
+
+      <p id="quiz-error" class="error" role="alert" hidden></p>
+
+      <div class="nav">
+        <button id="btn-prev" class="btn btn-secondary" type="button">← Previous</button>
+        <button id="btn-next" class="btn btn-primary" type="button">Next →</button>
+      </div>
+    </section>
+
+    <!-- 3. RESULT: certificate image only -->
+    <section id="screen-results" class="card" aria-labelledby="results-title" hidden>
+      <h1 id="results-title" class="rainbow-text" tabindex="-1">Your Certificate</h1>
+      <p id="score-line" class="score-line"></p>
+      <p id="result-message" class="band-message"></p>
+
+      <p id="result-status" class="status" role="status" aria-live="polite">✨ Creating your certificate…</p>
+      <div id="certificate-wrap" class="certificate-wrap" hidden>
+        <img id="certificate-img" class="certificate-img" alt="Your certificate">
+      </div>
+
+      <div class="download-actions">
+        <button id="btn-download" class="btn btn-success btn-big" type="button" disabled>⬇️ Download Certificate (PNG)</button>
+        <button id="btn-share" class="btn btn-primary" type="button" disabled>📤 Share / Save</button>
+        <button id="btn-retake" class="btn btn-secondary" type="button">🔄 Retake Quiz</button>
+      </div>
+
+      <p class="hint center">📱 On iPhone: if the image opens in a new tab, press and hold it, then choose Save Image.</p>
+      <div class="disclaimer">
+        <strong>📌 Please note:</strong> This certificate reflects quiz knowledge only. It is not a security audit or a professional certification.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Digital Safety Check &middot; Haya Foundation, IT Innovation Wing &middot; Educational use only. No data is collected.</p>
+    </div>
+  </footer>
+
+  <script src="js/logo-data.js"></script>
+  <script src="js/signature-data.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/certificate.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
